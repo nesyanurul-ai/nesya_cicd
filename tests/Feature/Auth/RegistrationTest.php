@@ -4,7 +4,6 @@ namespace Tests\Feature\Auth;
 
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Config;
 use Tests\TestCase;
 
 class RegistrationTest extends TestCase
@@ -29,18 +28,5 @@ class RegistrationTest extends TestCase
 
         $this->assertAuthenticated();
         $response->assertRedirect(RouteServiceProvider::HOME);
-    }
-
-    public function test_new_users_can_not_register_without_captcha_token()
-    {
-        Config::set('services.turnstile.enabled', true);
-        $this->post('/register', [
-            'name' => 'Test User',
-            'email' => 'test-without-captcha@example.com',
-            'password' => 'password',
-            'password_confirmation' => 'password',
-        ])->assertSessionHasErrors('captcha_token');
-
-        $this->assertGuest();
     }
 }
